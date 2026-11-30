@@ -70,6 +70,22 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #optin .frame{margin-top:0!important;min-height:calc(100dvh - 100px);border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .offer .frame{border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.25);min-height:calc(100dvh - 100px)}
 .frame{border-radius:28px}
+/* TESTIMONIALS */
+body.wide .wrap{max-width:820px}
+.o1grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.o1grid{grid-template-columns:300px minmax(0,480px);justify-content:center}.tcard{order:-1;position:sticky;top:16px;align-self:start}}
+.tcard{background:var(--blush);color:var(--plum);border-radius:24px;padding:20px 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tcard .small{color:var(--wine)}
+.tbig{color:var(--wine)!important;font-size:34px!important;margin:8px 0 14px!important}
+.tscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}
+.tscroll::-webkit-scrollbar{display:none}
+.tslide{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0}
+.tslide img{width:100%;border-radius:20px;display:block}
+.tph{aspect-ratio:1/1;border-radius:20px;border:2px dashed var(--pink);background:var(--cream);display:grid;place-items:center;text-align:center;font-weight:800;font-size:18px;color:var(--wine)}
+.tph small{font-weight:500;font-size:13px;opacity:.7}
+.tnav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.tnav button{width:40px;height:40px;border-radius:50%;background:var(--wine);color:var(--blush);font-size:18px;font-weight:800}
+.tdots{display:flex;gap:7px}.tdots i{width:8px;height:8px;border-radius:50%;background:var(--pink);opacity:.5;transition:.2s}.tdots i.on{opacity:1;width:22px;border-radius:5px;background:var(--wine)}
 /* OFFERS v2 */
 .otimer{animation:shake 3s ease-in-out infinite}
 @keyframes shake{0%,82%,100%{transform:none}85%{transform:translateX(-5px) rotate(-1.5deg)}88%{transform:translateX(5px) rotate(1.5deg)}91%{transform:translateX(-4px) rotate(-1deg)}94%{transform:translateX(4px) rotate(1deg)}97%{transform:translateX(-2px)}}
@@ -239,7 +255,7 @@ body{padding-bottom:64px}
   </div>
   <div class="band">
     <button class="btn" onclick="startQuiz()" style="background:var(--wine);color:var(--blush);box-shadow:none">Start the quiz →</button>
-    <p class="micro" style="text-align:center;margin-top:14px;color:var(--wine)">A female business owner diagnostic</p>
+    <p class="micro" style="text-align:center;margin-top:14px;color:var(--wine);line-height:1.7">A female business owner diagnostic<br>created by Jess Pinili</p>
   </div>
   </div>
 </section>
@@ -273,7 +289,7 @@ body{padding-bottom:64px}
 <section class="screen" id="result"></section>
 
 <!-- OFFER 1 -->
-<section class="screen offer" id="offer1"><div class="ocard">
+<section class="screen offer" id="offer1"><div class="o1grid"><div class="ocard">
   <div class="otop">
     
     <div class="small" style="font-size:12px"><span class="archName">your archetype</span> only · next step</div>
@@ -289,6 +305,13 @@ body{padding-bottom:64px}
     <a class="btn" id="o1cta" href="https://www.jessicapinili.com/offers/umFVV6T9?coupon_code=WMHQQUIZ100" style="background:var(--wine);color:var(--blush);box-shadow:none">Claim my spot in WMHQ →</a>
     <button class="nolink" onclick="go('offer2')">No, I don’t want to change</button>
   </div>
+</div>
+  <aside class="tcard">
+    <div class="small" style="font-size:12px;color:var(--wine)">Inside WMHQ</div>
+    <h3 class="big tbig">what they<br>said<span>.</span></h3>
+    <div class="tscroll" id="tscroll"><figure class="tslide"><img src="/testimonial-1.jpg" alt="Message from a WMHQ member" loading="lazy"></figure><figure class="tslide"><img src="/testimonial-2.jpg" alt="Message from a WMHQ member" loading="lazy"></figure><figure class="tslide"><img src="/testimonial-3.jpg" alt="Message from a WMHQ member" loading="lazy"></figure><figure class="tslide"><img src="/testimonial-4.jpg" alt="Message from a WMHQ member" loading="lazy"></figure><figure class="tslide"><img src="/testimonial-5.jpg" alt="Message from a WMHQ member" loading="lazy"></figure><figure class="tslide"><img src="/testimonial-6.jpg" alt="Message from a WMHQ member" loading="lazy"></figure></div>
+    <div class="tnav"><button aria-label="Previous" onclick="tgo(-1)">←</button><div class="tdots" id="tdots"></div><button aria-label="Next" onclick="tgo(1)">→</button></div>
+  </aside>
 </div></section>
 
 <!-- OFFER 2 -->
@@ -457,7 +480,7 @@ function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.
 function go(id,opts){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   document.getElementById(id).classList.add('on');
-  bgWords(id==='landing');
+  bgWords(id==='landing');document.body.classList.toggle('wide',id==='offer1');
   S.screen=id;save();setPath(id,opts&&opts.replace);window.scrollTo(0,0);setTimeout(fitBig,0);
   if(id==='optin'){const b=document.querySelector('.lbar i'),t=document.getElementById('pct');b.style.width='0';setTimeout(()=>b.style.width='94%',80);let n=0;clearInterval(window._pi);window._pi=setInterval(()=>{n=Math.min(94,n+3);t.textContent=n+'%';if(n>=94){clearInterval(window._pi);t.textContent='94% · almost there'}},70)}
   if(id==='result')renderResult();
@@ -585,6 +608,15 @@ addEventListener('resize',fitBig);if(document.fonts)document.fonts.ready.then(fi
 function resetAll(){try{localStorage.removeItem(KEY)}catch(e){};location.href='/'}
 
 /* ================= FOOTER ================= */
+/* ================= TESTIMONIALS ================= */
+function tsetup(){const sc=document.getElementById('tscroll'),d=document.getElementById('tdots');if(!sc)return;
+  d.innerHTML=[...sc.children].map(()=>'<i></i>').join('');
+  const upd=()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);[...d.children].forEach((e,k)=>e.classList.toggle('on',k===i))};
+  sc.addEventListener('scroll',upd,{passive:true});upd();
+  setInterval(()=>{if(document.getElementById('offer1').classList.contains('on'))tgo(1,true)},5000)}
+function tgo(n,auto){const sc=document.getElementById('tscroll');const c=sc.children.length;let i=Math.round(sc.scrollLeft/sc.clientWidth)+n;if(i>=c)i=0;if(i<0)i=c-1;sc.scrollTo({left:i*sc.clientWidth,behavior:'smooth'})}
+addEventListener('keydown',e=>{if(!document.getElementById('offer1').classList.contains('on'))return;if(e.key==='ArrowLeft')tgo(-1);if(e.key==='ArrowRight')tgo(1)});
+tsetup();
 /* ================= BG WORDS ================= */
 const PHRASES=['are you the overworker?','are you the refiner?','are you the spiker?','are you the studier?','the overworker?','the refiner?','the spiker?','the studier?','which one are you?'];
 let bgTimer=null,bgN=0;
