@@ -91,8 +91,19 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .olist li span{font-size:12px;font-weight:800;color:var(--pink);letter-spacing:1px}
 .ocard .nolink{color:var(--wine);opacity:.8}
 .ocard .sign{color:var(--wine)}
+/* BG WORDS */
+#bgwords{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;display:none}
+body.on-landing #bgwords{display:block}
+.wrap{position:relative;z-index:1}
+.bgw{position:absolute;font-family:var(--script);color:var(--pink);white-space:nowrap;opacity:0;transition:opacity 1.2s ease;transform:rotate(var(--r))}
+.bgw.show{opacity:var(--o)}
+.bgw.gone{opacity:0}
+.bgw i{font-style:normal;border-right:2px solid currentColor;padding-right:2px}
+.intro .lcard{animation:cardIn 1s cubic-bezier(.2,.8,.2,1) 2.4s both}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.intro .lcard{animation:none}#bgwords{display:none!important}}
 /* LANDING */
-#landing.on{padding:16px 14px 20px;display:flex;flex-direction:column;background:var(--plum)}
+#landing.on{padding:16px 14px 20px;display:flex;flex-direction:column;background:transparent}
 .lcard{flex:1;display:flex;flex-direction:column;background:var(--wine);border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .ring{transform-origin:60px 60px;animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -210,6 +221,7 @@ body{padding-bottom:64px}
 </style>
 </head>
 <body>
+<div id="bgwords" aria-hidden="true"></div>
 <div class="wrap">
 
 <!-- LANDING -->
@@ -445,6 +457,7 @@ function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.
 function go(id,opts){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   document.getElementById(id).classList.add('on');
+  bgWords(id==='landing');
   S.screen=id;save();setPath(id,opts&&opts.replace);window.scrollTo(0,0);setTimeout(fitBig,0);
   if(id==='optin'){const b=document.querySelector('.lbar i'),t=document.getElementById('pct');b.style.width='0';setTimeout(()=>b.style.width='94%',80);let n=0;clearInterval(window._pi);window._pi=setInterval(()=>{n=Math.min(94,n+3);t.textContent=n+'%';if(n>=94){clearInterval(window._pi);t.textContent='94% · almost there'}},70)}
   if(id==='result')renderResult();
@@ -572,6 +585,28 @@ addEventListener('resize',fitBig);if(document.fonts)document.fonts.ready.then(fi
 function resetAll(){try{localStorage.removeItem(KEY)}catch(e){};location.href='/'}
 
 /* ================= FOOTER ================= */
+/* ================= BG WORDS ================= */
+const PHRASES=['are you the overworker?','are you the refiner?','are you the spiker?','are you the studier?','the overworker?','the refiner?','the spiker?','the studier?','which one are you?'];
+let bgTimer=null,bgN=0;
+function spawnWord(){
+  const box=document.getElementById('bgwords');if(!box)return;
+  const t=PHRASES[bgN++%PHRASES.length];
+  const el=document.createElement('div');el.className='bgw';
+  const size=22+Math.random()*26;
+  el.style.fontSize=size+'px';
+  const w=t.length*size*.42;el.style.left=Math.max(8,Math.random()*(innerWidth-w-16))+'px';el.style.top=(4+Math.random()*86)+'vh';
+  el.style.setProperty('--r',(Math.random()*16-8)+'deg');el.style.setProperty('--o',(.35+Math.random()*.4).toFixed(2));
+  const i=document.createElement('i');el.appendChild(i);box.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  let k=0;const ty=setInterval(()=>{i.textContent=t.slice(0,++k);if(k>=t.length){clearInterval(ty);i.style.borderRight='0'}},55);
+  setTimeout(()=>el.classList.add('gone'),2600+t.length*55);
+  setTimeout(()=>el.remove(),4200+t.length*55);
+}
+function bgWords(on){
+  document.body.classList.toggle('on-landing',on);
+  clearInterval(bgTimer);bgTimer=null;
+  if(on&&!matchMedia('(prefers-reduced-motion: reduce)').matches){spawnWord();bgTimer=setInterval(spawnWord,650)}
+}
 /* ================= BOOT ================= */
 function bootFromState(){
   if(S.unlocked&&S.arch&&['result','offer1','offer2','offer3'].includes(S.screen))go(S.screen,{replace:true});
@@ -579,6 +614,7 @@ function bootFromState(){
   else if(S.screen==='quiz'){go('quiz',{replace:true});renderQ()}
   else go('landing',{replace:true});
 }
+
 load();
 if(!routeFromPath())bootFromState();
 </script>
