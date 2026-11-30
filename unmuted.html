@@ -614,7 +614,7 @@ function bootFromState(){
   else if(S.screen==='quiz'){go('quiz',{replace:true});renderQ()}
   else go('landing',{replace:true});
 }
-if(!S.arch&&!S.answers.length)document.body.classList.add('intro');
+
 load();
 if(!routeFromPath())bootFromState();
 </script>
