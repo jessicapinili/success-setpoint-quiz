@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Success Setpoint Free Quiz</title>
+<meta name="description" content="Success Setpoint Free Quiz">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quiz.jessicapinili.com/">
+<meta property="og:title" content="Success Setpoint Free Quiz">
+<meta property="og:description" content="Success Setpoint Free Quiz">
+<meta property="og:image" content="https://quiz.jessicapinili.com/social-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Success Setpoint Free Quiz">
+<meta name="twitter:description" content="Success Setpoint Free Quiz">
+<meta name="twitter:image" content="https://quiz.jessicapinili.com/social-share.png">
+<meta name="theme-color" content="#3E1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Montserrat:wght@800;900&family=Fraunces:ital,opsz,wght@1,9..144,800;1,9..144,900&family=Yellowtail&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#3E1020; --wine:#5A1828; --tomato:#7A1F2B; --brick:#6E1E1E;
+  --pink:#E0A4B0; --blush:#F3D9DF; --butter:#F4E7C6; --cream:#FBF4F0; --ink:#2A0A14;
+  --display:'Bagel Fat One',system-ui,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+  --script:'Yellowtail',cursive;
+  --body:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--plum);color:var(--cream);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{min-height:100dvh}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:480px;margin:0 auto;min-height:100dvh;position:relative;overflow:hidden}
+.screen{display:none;padding:28px 20px 48px;animation:pop .35s ease}
+.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.balance{text-wrap:balance}
+
+/* marquee frame */
+.frame{position:relative;border-radius:26px;padding:26px 20px;overflow:hidden}
+.ticker{font-family:var(--serif);font-style:italic;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;color:var(--pink)}
+.ticker span{display:inline-block;animation:tick 22s linear infinite;padding-right:20px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* buttons */
+.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:19px 22px;border-radius:999px;
+  font-family:var(--display);font-size:20px;letter-spacing:.3px;background:var(--butter);color:var(--plum);
+  box-shadow:0 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.pink{background:var(--pink)}
+.micro{font-size:11px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase}
+.nolink{display:block;margin:20px auto 0;font-size:14px;text-decoration:underline;opacity:.75;text-align:center}
+
+/* starburst */
+.burst{position:absolute;display:grid;place-items:center;text-align:center;font-family:var(--script);font-weight:400;line-height:.95;border-radius:50%;box-shadow:inset 0 0 0 5px currentColor,inset 0 0 0 7px transparent}
+.burst::after{content:'';position:absolute;inset:9px;border-radius:50%;border:1.5px dashed currentColor;opacity:.6}
+.spin{}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* CARDS EVERYWHERE */
+#quiz,#optin,#result,.offer{background:var(--plum)!important;padding:16px 14px 20px!important}
+.pcard{background:var(--blush);color:var(--plum);border-radius:28px;padding:26px 20px 30px;box-shadow:0 10px 30px rgba(0,0,0,.25);min-height:calc(100dvh - 36px)}
+.rcard{background:var(--cream);color:var(--ink);padding:0 0 30px;overflow:hidden}
+.rcard .hero{border-radius:0 0 28px 28px}
+#optin .frame{margin-top:0!important;min-height:calc(100dvh - 36px);border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.offer .frame{border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.25);min-height:calc(100dvh - 36px)}
+.frame{border-radius:28px}
+/* OFFERS v2 */
+.otimer{animation:shake 3s ease-in-out infinite}
+@keyframes shake{0%,82%,100%{transform:none}85%{transform:translateX(-5px) rotate(-1.5deg)}88%{transform:translateX(5px) rotate(1.5deg)}91%{transform:translateX(-4px) rotate(-1deg)}94%{transform:translateX(4px) rotate(1deg)}97%{transform:translateX(-2px)}}
+@media(prefers-reduced-motion:reduce){.otimer{animation:none}}
+#offer1 .obig{margin-top:24px!important}
+.ocard{background:var(--wine);border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);min-height:calc(100dvh - 36px);display:flex;flex-direction:column}
+.otop{flex:1;position:relative;padding:30px 22px 26px}
+.obig{font-size:clamp(44px,12.5vw,64px)!important;margin:58px 0 0!important}
+#offer2 .ocard{background:var(--plum)}#offer3 .ocard{background:var(--brick)}
+.ostamp{width:96px;height:96px;top:18px;right:16px}
+.otimer{display:flex;justify-content:space-between;align-items:center;margin-top:22px;background:var(--blush);color:var(--plum);border-radius:999px;padding:10px 10px 10px 20px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.otimer b{background:var(--plum);color:var(--butter);border-radius:999px;padding:6px 16px;font-family:'Montserrat',var(--body);font-size:22px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.oprice{display:flex;align-items:baseline;gap:12px}
+.oprice b{font-family:'Montserrat',var(--body);font-weight:900;font-size:58px;letter-spacing:-.05em;color:var(--butter);line-height:1}
+.oprice s{color:var(--pink);font-size:22px;font-weight:700}
+.olist{list-style:none;margin-top:18px}
+.olist li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1.5px dashed rgba(224,164,176,.35);color:var(--cream);font-size:17px;font-weight:600}
+.olist .bonus{font-style:normal;background:var(--butter);color:var(--plum);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:4px;margin-right:6px}
+.olist li span{font-size:12px;font-weight:800;color:var(--pink);letter-spacing:1px}
+.ocard .nolink{color:var(--wine);opacity:.8}
+.ocard .sign{color:var(--wine)}
+/* LANDING */
+#landing.on{padding:16px 14px 20px;display:flex;flex-direction:column;background:var(--plum)}
+.lcard{flex:1;display:flex;flex-direction:column;background:var(--wine);border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ring{transform-origin:60px 60px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+.cover{flex:1;position:relative;padding:34px 22px 30px;overflow:hidden}
+.big{font-family:'Montserrat',var(--body);font-weight:900;color:var(--pink);font-size:clamp(60px,19vw,96px);line-height:.84;letter-spacing:-.065em;margin:44px 0 0 -4px;white-space:nowrap;padding-right:.08em}
+.big span{color:var(--butter)}
+.sub{font-family:var(--body);font-weight:800;color:var(--butter);font-size:clamp(30px,8.6vw,40px);line-height:1.02;letter-spacing:-.03em;margin-top:28px;text-wrap:balance}
+.sub mark{background:var(--pink);color:var(--plum);padding:0 6px;border-radius:4px}
+.dash{border:0;border-top:2px dashed rgba(224,164,176,.5);margin:28px 0 18px}
+.small{font-size:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--blush);line-height:1.6;text-wrap:balance}
+.stamp{position:absolute;right:18px;top:22px;width:104px;height:104px;color:var(--blush);font-family:var(--body);transform:rotate(14deg)}
+.band{background:var(--pink);padding:26px 22px 30px}
+#landing{background:var(--plum)}
+#landing .frame{background:var(--tomato);min-height:calc(100dvh - 56px);display:flex;flex-direction:column;padding-top:34px}
+.script{font-family:var(--script);color:var(--butter);font-size:52px;line-height:.9;transform:rotate(-5deg);display:inline-block}
+.mega{text-transform:lowercase!important;font-family:var(--display);color:var(--pink);font-size:clamp(58px,17vw,84px);line-height:.86;letter-spacing:-1.5px}
+.lede{font-size:18px;line-height:1.5;font-weight:500;margin-top:22px;color:var(--cream)}
+.lede b{color:var(--butter)}
+#landing .burstA{position:relative;align-self:flex-end;width:92px;height:92px;margin:-10px -4px -40px 0;background:var(--blush);color:var(--wine);font-size:24px;transform:rotate(-8deg)}
+#landing .cta{margin-top:auto;padding-top:28px}
+
+/* QUESTIONS */
+#quiz{background:var(--blush);color:var(--plum)}
+.prog{display:flex;gap:6px;margin-bottom:26px}
+.prog i{flex:1;height:7px;border-radius:9px;background:rgba(74,14,28,.15)}
+.prog i.done{background:var(--tomato)}
+.qnum{font-family:var(--script);font-size:38px;color:var(--tomato);line-height:1}
+.qtext{font-family:var(--display);font-size:clamp(28px,8vw,36px);line-height:1.02;margin:6px 0 24px;color:var(--wine)}
+.ans{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:17px 16px;margin-bottom:12px;border-radius:20px;
+  background:var(--cream);border:2.5px solid var(--wine);font-size:16px;line-height:1.4;font-weight:500;color:var(--ink);box-shadow:0 4px 0 var(--wine);transition:transform .1s,background .15s}
+.ans:active,.ans.sel{transform:translateY(3px);box-shadow:0 1px 0 var(--wine);background:var(--butter)}
+.ans .l{flex:none;width:30px;height:30px;border-radius:50%;background:var(--wine);color:var(--cream);display:grid;place-items:center;font-family:var(--display);font-size:15px}
+.back{font-size:13px;font-weight:700;margin-top:10px;opacity:.6}
+
+/* OPT-IN */
+#optin{background:var(--wine)}
+#optin .frame{background:var(--pink);color:var(--plum);text-align:center;padding:30px 22px 32px;margin-top:24px}
+.loader{background:var(--cream);border-radius:16px;padding:14px 16px;text-align:left;color:var(--wine)}
+.lbar{height:10px;border-radius:9px;background:var(--blush);margin-top:10px;overflow:hidden}
+.lbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--pink),var(--wine));transition:width 2.2s cubic-bezier(.2,.8,.2,1)}
+.lock{width:116px;height:116px;left:50%;top:-58px;margin-left:-58px;background:var(--butter);color:var(--wine);font-size:26px;position:absolute}
+.field{width:100%;padding:18px 18px;border-radius:16px;border:2.5px solid var(--plum);background:var(--cream);font:500 17px var(--body);color:var(--ink);margin-bottom:12px;outline:none}
+.field:focus{background:#fff;box-shadow:0 0 0 4px rgba(246,220,116,.8)}
+.err{color:var(--tomato);font-weight:700;font-size:14px;min-height:20px;margin-bottom:6px}
+
+/* RESULT */
+#result{background:var(--cream);color:var(--ink);padding:0 0 48px}
+.hero{background:var(--wine);padding:34px 22px 34px;position:relative;border-radius:0 0 34px 34px;color:var(--cream)}
+.hero .mega{color:var(--pink);font-size:clamp(56px,16vw,78px)}
+.rbig{font-size:clamp(50px,15vw,76px)!important;margin-right:0!important}
+.rsub{font-weight:800;color:var(--butter);font-size:20px;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.rsub mark{background:var(--pink);color:var(--plum);padding:0 6px;border-radius:4px}
+.energy{display:inline-block;margin-top:16px;background:var(--plum);color:var(--butter);padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.35}
+.hero .burstR{width:112px;height:112px;right:14px;bottom:-48px;background:var(--butter);color:var(--plum);font-size:22px}
+.sec{padding:0 22px}
+.intro{font-size:18px;line-height:1.55;margin:30px 0 28px;font-weight:500}
+.gap{background:var(--plum);color:var(--cream);border-radius:24px;padding:24px 20px}
+.gap h3{font-family:var(--display);font-size:34px;color:var(--pink);line-height:1;margin:6px 0 10px}
+.bar{height:16px;border-radius:9px;background:rgba(251,241,228,.18);overflow:hidden;margin:16px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--butter);border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.blk{margin-top:16px;background:var(--blush);border-radius:22px;padding:22px 18px}
+.blk:first-of-type{margin-top:34px}
+.blk .steps li{background:var(--cream)}
+details.blk summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:flex-start}
+details.blk summary::-webkit-details-marker{display:none}
+details.blk summary .chev{flex:none;width:34px;height:34px;border-radius:50%;background:var(--wine);color:var(--blush);display:grid;place-items:center;font-weight:800;margin-top:2px;transition:transform .25s}
+details.blk[open] summary .chev{transform:rotate(90deg)}
+details.blk summary h4{margin:10px 0 0}
+details.blk .body{padding-top:14px}
+details.blk.dark{background:var(--wine);color:var(--cream)}
+details.blk.dark h4{color:var(--blush)}
+details.blk.dark .chev{background:var(--pink);color:var(--wine)}
+.blk .tag{display:inline-block;background:var(--cream);color:var(--plum);padding:6px 12px;border-radius:999px}
+.blk h4{font-family:var(--body);font-weight:800;color:var(--wine);font-size:24px;line-height:1.2;letter-spacing:-.3px;margin:14px 0 12px}
+.blk p,.close p{font-size:17px;line-height:1.6}
+.blk .quote{font-family:var(--serif);font-style:italic;font-weight:900;color:var(--tomato)!important;font-size:27px!important;line-height:1.15!important}
+.steps{list-style:none;counter-reset:s;margin-top:6px}
+.steps li{counter-increment:s;position:relative;padding:18px 18px 18px 62px;background:var(--blush);border-radius:20px;margin-bottom:12px;font-size:16px;line-height:1.55}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--tomato);color:var(--cream);display:grid;place-items:center;font-family:var(--display)}
+.steps b{color:var(--wine)}
+.close{margin-top:38px;background:var(--wine);color:var(--cream);border-radius:28px;padding:28px 22px}
+.close .script{font-size:40px;color:var(--butter)}
+.close p+p{margin-top:14px}
+.cost{margin-top:18px;background:var(--butter);color:var(--plum);border-radius:20px;padding:20px}
+.cost p{font-weight:600}
+.sign{font-family:var(--serif);font-style:italic;font-weight:800;font-size:22px!important;line-height:1.3!important;margin-top:28px;color:var(--wine)}
+
+/* OFFERS */
+.offer{background:var(--plum)}
+.offer .frame{background:var(--tomato);padding-top:30px}
+.offer .frame.alt{background:var(--pink);color:var(--plum)}
+.offer .frame.alt .mega{color:var(--wine)}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--plum);color:var(--butter);border-radius:16px;padding:12px 16px;margin:18px 0}
+.timer b{font-family:var(--display);font-size:30px;color:var(--cream);font-variant-numeric:tabular-nums}
+.price{display:flex;align-items:baseline;gap:12px;margin:16px 0 6px}
+.price s{font-size:22px;opacity:.65;font-weight:700}
+.price b{font-family:var(--display);font-size:56px;line-height:1;color:var(--butter)}
+.alt .price b{color:var(--wine)}
+.list{list-style:none;margin:16px 0 22px}
+.list li{padding:12px 0 12px 32px;position:relative;border-bottom:1.5px dashed rgba(251,241,228,.35);font-size:16px;line-height:1.45;font-weight:500}
+.alt .list li{border-color:rgba(74,14,28,.25)}
+.list li::before{content:"✦";position:absolute;left:4px;top:11px;color:var(--butter)}
+.alt .list li::before,#offer3 .list li::before{color:var(--wine)}
+.ph{display:inline-block;background:rgba(42,7,16,.25);border:1.5px dashed currentColor;border-radius:8px;padding:1px 7px;font-size:.85em;font-weight:700}
+.offer .burstO{width:92px;height:92px;right:14px;top:14px;background:var(--blush);color:var(--wine);font-size:22px}
+.wrap{display:flex;flex-direction:column}.screen.on{flex:1}
+.foot{background:var(--plum);color:var(--blush);text-align:center;font-size:12px;line-height:1.8;padding:22px 20px 26px}
+.foot b{font-family:var(--script);font-weight:400;font-size:26px;display:block;line-height:1;margin-bottom:6px;opacity:1}
+.foot a{color:inherit;margin:0 6px}
+.retake{position:fixed;right:12px;bottom:12px;z-index:50;background:var(--butter);color:var(--wine);font-size:12px;font-weight:800;padding:9px 14px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.reset{display:block;margin:34px auto 0;font-size:12px;opacity:.45;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- LANDING -->
+<section class="screen" id="landing">
+  <div class="lcard">
+  <div class="cover">
+    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+      <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text class="ring" font-size="11.5" font-weight="700" letter-spacing="3.2" fill="currentColor"><textPath href="#c">2 MINUTES · 7 QUESTIONS · </textPath></text>
+      <text x="60" y="66" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">quiz</text></svg>
+    <h1 class="big">the<br>success<br>setpoint<span>.</span></h1>
+    <p class="sub">Which <mark>pattern</mark> is capping your revenue?</p>
+    <hr class="dash">
+    <p class="small" style="text-transform:none;letter-spacing:0;font-size:18px;font-weight:600;line-height:1.5">Which of these 4 patterns is keeping you $5K–$15K short of your monthly revenue goal? Find yours and get 3 moves you can make this week to start closing the gap →</p>
+  </div>
+  <div class="band">
+    <button class="btn" onclick="startQuiz()" style="background:var(--wine);color:var(--blush);box-shadow:none">Start the quiz →</button>
+    <p class="micro" style="text-align:center;margin-top:14px;color:var(--wine)">A female business owner diagnostic</p>
+  </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="quiz"><div class="pcard">
+  <div class="prog" id="prog"></div>
+  <div class="qnum" id="qnum"></div>
+  <h2 class="qtext balance" id="qtext"></h2>
+  <div id="answers"></div>
+  <button class="back" id="backBtn" onclick="goBack()">← Back</button>
+</div></section>
+
+<!-- OPT-IN -->
+<section class="screen" id="optin">
+  <div class="frame">
+    <div class="loader"><div class="micro" style="display:flex;justify-content:space-between"><span>Unlocking your result</span><span id="pct">0%</span></div><div class="lbar"><i></i></div></div>
+    <h2 class="mega balance" style="color:var(--wine);font-size:clamp(44px,13vw,60px);margin-top:8px">Unlock your Success Setpoint archetype.</h2>
+    <p style="font-size:17px;line-height:1.5;margin:16px 0 24px;font-weight:500" class="balance">Drop your details below and I’ll show you which Success Setpoint keeps you hitting the same ceiling, plus the first move I’d make to break the pattern 👀</p>
+    <form id="optForm" novalidate>
+      <input class="field" id="fname" type="text" autocomplete="given-name" placeholder="First name" required>
+      <input class="field" id="email" type="email" autocomplete="email" inputmode="email" placeholder="Email" required>
+      <div class="err" id="err"></div>
+      <button class="btn" type="submit" id="revealBtn" style="background:var(--plum);color:var(--butter);box-shadow:0 5px 0 var(--ink)">Reveal my archetype →</button>
+    </form>
+    <p class="micro" style="margin-top:16px;opacity:.7">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="screen" id="result"></section>
+
+<!-- OFFER 1 -->
+<section class="screen offer" id="offer1"><div class="ocard">
+  <div class="otop">
+    
+    <div class="small" style="font-size:12px"><span class="archName">your archetype</span> only · next step</div>
+    <h2 class="big obig">wmhq<br>membership<span>.</span></h2>
+    <p class="rsub" style="margin-top:20px"><mark>$100 off</mark> your first 3 months</p>
+    <div class="otimer"><span>Offer expires in</span><b id="t1">20:00</b></div>
+    <hr class="dash">
+    <div class="oprice"><b>$350</b><s>$450</s></div>
+    <p class="small" style="font-size:12px;margin-top:8px">per month for your first 3 months, then $450/month</p>
+    <ul class="olist"><li><span>01</span>Personal audits: content, offers, messaging and subconscious patterns.</li><li><span>02</span>Private community of women scaling their income.</li><li><span>03</span>Weekly live coaching and masterclasses.</li><li><span>04</span><div><em class="bonus">Bonus</em> 45-min private 1:1 Onboarding Call</div></li><li><span>05</span><div><em class="bonus">Bonus</em> Seen in Seasons Training (value $47)</div></li></ul>
+  </div>
+  <div class="band">
+    <a class="btn" id="o1cta" href="https://www.jessicapinili.com/offers/umFVV6T9?coupon_code=WMHQQUIZ100" style="background:var(--wine);color:var(--blush);box-shadow:none">Claim my spot in WMHQ →</a>
+    <button class="nolink" onclick="go('offer2')">No, I don’t want to change</button>
+  </div>
+</div></section>
+
+<!-- OFFER 2 -->
+<section class="screen offer" id="offer2"><div class="ocard">
+  <div class="otop">
+    <svg class="stamp ostamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c2" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.5"/><text class="ring" font-size="11.5" font-weight="700" letter-spacing="3" fill="currentColor"><textPath href="#c2">WAIT · ONE MORE THING · </textPath></text><text x="60" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">02</text></svg>
+    <div class="small" style="font-size:12px;padding-right:110px">wait, before you go · unmuted content training</div>
+    <h2 class="big obig">unmuted<span>.</span></h2>
+    <p class="rsub" style="margin-top:20px">Batch short-form content in <mark>under 2 hours</mark></p>
+    <div class="otimer"><span>Offer expires in</span><b id="t2">05:00</b></div>
+    <hr class="dash">
+    <div class="oprice"><b>$7</b></div>
+    <ul class="olist"><li><span>01</span>How to write hooks that stop the scroll in the first 3 seconds.</li><li><span>02</span>My signature framework for short-form content that does more than get views. It gets saves, shares, DMs and real sales conversations.</li><li><span>03</span>A ready-to-use interactive dashboard that walks you through ideation, batching and execution.</li></ul>
+  </div>
+  <div class="band">
+    <a class="btn" id="o2cta" href="https://www.jessicapinili.com/offers/2TRfmpAX/checkout" style="background:var(--wine);color:var(--blush);box-shadow:none">Get Unmuted for $7 →</a>
+    <button class="nolink" onclick="go('offer3')">No, I don’t want my content to be better</button>
+  </div>
+</div></section>
+
+<!-- OFFER 3 -->
+<section class="screen offer" id="offer3"><div class="ocard">
+  <div class="otop">
+    <svg class="stamp ostamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c3" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.5"/><text class="ring" font-size="11.5" font-weight="700" letter-spacing="3" fill="currentColor"><textPath href="#c3">NO CARD · NO CATCH · </textPath></text><text x="60" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">03</text></svg>
+    <div class="small" style="font-size:12px;padding-right:110px">last one, on me</div>
+    <h2 class="big obig">the<br>room<span>.</span></h2>
+    <p class="rsub" style="margin-top:20px">Inside WMHQ: The Room. A <mark>free</mark> community.</p>
+    
+    <hr class="dash">
+    <div class="oprice"><b>Free</b></div>
+    <ul class="olist"><li><span>01</span>Free monthly live trainings.</li><li><span>02</span>Access to the video training vault.</li><li><span>03</span>Access to the voice note vault.</li></ul>
+  </div>
+  <div class="band">
+    <a class="btn" id="o3cta" href="https://www.jessicapinili.com/theroom-free-communitysignup" style="background:var(--wine);color:var(--blush);box-shadow:none">Join The Room free →</a>
+    <p class="sign" style="text-align:center;margin-top:18px">Big Love, Jess xo</p>
+  </div>
+</div></section>
+
+<button class="reset" onclick="resetAll()" style="display:none"></button>
+<footer class="foot">© 2026 Jessica Marie Holdings Pty Ltd. All rights reserved.<br><a href="https://jessicapinili.com/jpinili-privacy-statement">Privacy Policy</a> · <a href="https://jessicapinili.com/jpinili-terms-conditions">Terms &amp; Conditions</a></footer>
+</div>
+
+<script>
+/* ================= CONFIG: swap these ================= */
+const CONFIG = {
+  // One Kajabi form per archetype. Paste each form's submit URL.
+  kajabiForms: {
+    Refiner:    'https://www.jessicapinili.com/forms/2149582559/form_submissions',
+    Spiker:     'https://www.jessicapinili.com/forms/2149582560/form_submissions',
+    Studier:    'https://www.jessicapinili.com/forms/2149582561/form_submissions',
+    Overworker: 'https://www.jessicapinili.com/forms/2149582563/form_submissions'
+  },
+  offerLinks: { offer1:'#', offer2:'#', offer3:'#' },
+  timers: { offer1: 20*60, offer2: 5*60 }
+};
+
+/* ================= QUESTIONS ================= */
+const Q = [
+ ["Looking at your business right now, the most honest sentence is:",[
+  ["Something was working, but I'm reworking it because I think I can make it better.","Refiner"],
+  ["I've had big months, but I can't seem to make the income consistent.","Spiker"],
+  ["I know exactly what I need to do. I'm just not doing it.","Studier"],
+  ["I'm working really hard, but the revenue doesn't match the hours.","Overworker"]]],
+ ["It's Monday morning. You have three focused hours. What do you actually do?",[
+  ["Rebuild the sales page I just launched. Something feels off.","Refiner"],
+  ["Plan a launch. I need cash through the door this month.","Spiker"],
+  ["Watch a new training I bought. I want to get it right first.","Studier"],
+  ["Clear my inbox and admin so I can start fresh.","Overworker"]]],
+ ["Your most recent significant business purchase was:",[
+  ["A new course, program or framework I'm halfway through.","Studier"],
+  ["A new template, software or rebrand asset to refine what I already have.","Refiner"],
+  ["An ads spend, launch contractor or sales support to push a launch.","Spiker"],
+  ["A VA, OBM or admin tool to help me keep up with the workload.","Overworker"]]],
+ ["When you imagine selling your current offer every day for 30 days straight, the feeling is:",[
+  ["Boredom. I'd rather refresh it or build something new.","Refiner"],
+  ["Resistance. I don't feel ready to sell it that confidently yet.","Studier"],
+  ["Pressure. I'd rather stack it inside a big launch moment.","Spiker"],
+  ["Exhaustion. I don't have time to add daily selling on top of everything.","Overworker"]]],
+ ["Your revenue this year looks most like:",[
+  ["Big spikes and quiet months. Feast and famine.","Spiker"],
+  ["Steady but smaller than it should be for the hours I'm putting in.","Overworker"],
+  ["Inconsistent because I haven't fully launched what I've been planning.","Studier"],
+  ["Up and down because I keep changing what I sell.","Refiner"]]],
+ ["The thought that quietly runs your business decisions is:",[
+  ["I need one more piece of clarity before I can really go for it.","Studier"],
+  ["If I just optimise this one more time, it'll finally work.","Refiner"],
+  ["If I just work harder, the results have to come.","Overworker"],
+  ["I just need one more good launch to get back on track.","Spiker"]]],
+ ["If you had to be brutally honest about what scares you most:",[
+  ["Being fully seen, doing the work, and still not being chosen.","Studier"],
+  ["Committing to one thing and finding out it isn't the right one.","Refiner"],
+  ["Slowing down and watching the income drop while I rebuild a baseline.","Spiker"],
+  ["Stopping the hard work and realising the hard work wasn't the point.","Overworker"]]]
+];
+
+/* ================= RESULTS (verbatim from PDF) ================= */
+const R = {
+Refiner:{energy:"Kris Jenner rebranding the entire family every six months.",
+ intro:"You're the most creative of the four Setpoints. You can see what something could be before anyone else, and that gift is also what's keeping you stuck. You don't have a talent problem. You have a completion problem.",
+ gap:"Strategy",pct:82,gapLine:"Your subconscious is wired to build. But building without selling is just expensive hobby work.",
+ lie:"If I just optimise it one more time, it’ll finally work.",
+ lieBody:"This is the belief that keeps you in motion while keeping you broke. Every time you rebuild, you reset the clock on your sales data. You can't optimise what you haven't actually run. The next version will always feel like the better bet, until it doesn't convert either, and you reach for the next improvement.",
+ pattern:"Refining is your dopamine hit.",
+ patternBody:"Your nervous system gets lit up by the creative phase. The new idea, the fresh positioning, the redesign. The problem is that selling a thing you've already built feels flat by comparison. So unconsciously, you create reasons to go back to the build phase. The market never gets a real run. And your revenue reflects that.",
+ move:"Pick one offer. Sell it without modification for 90 days.",
+ steps:[["Lock the current offer for 90 days.","No new sales pages, no refreshes, no 'quick tweaks.' It ships as-is. The data you get from selling it unchanged is worth more than any improvement you'd make before you have that data."],
+  ["Set a no-build rule on Mondays and Tuesdays.","Replace that time with outreach, content that sells, and direct conversations. The Refiner avoids revenue-generating activity by staying in build mode. Block it."],
+  ["Run a refinement audit on what you've already built.","List every offer, asset and funnel you've created in the last 12 months. Calculate how much revenue each one has generated. That number tells you what needs refining, and what needs selling."]],
+ read:["You'll read this, feel deeply seen, screenshot the Kris Jenner line, and then go home and open a new Canva file to 'just update the cover.' That's the pattern. You're not broken. You're wired for creation. But creation without commitment to selling is just elaborate procrastination with prettier branding.",
+  "The Refiner's version of hard work is building. And because it feels productive, it fools you. You leave every work session feeling accomplished, and then check your bank account and wonder why nothing's moved. The gap isn't in your product quality. It's in your tolerance for selling the same thing long enough to find out if it works."],
+ cost:"Every quarter you stay in the rebuild loop costs you between $10K and $30K in offers that never got a real chance to convert. Over a year, that's the difference between where you are now and a six-figure year, built on the thing you already have.",
+ sign:"The Refiner doesn't have a creativity problem. She has a follow-through problem she's learned to call creativity. The next version of you doesn't need a new offer. She needs to sell this one."},
+Spiker:{energy:"Kylie Jenner's lip kit launch energy. Cannot do a Tuesday.",
+ intro:"You know how to create momentum. You've had the big months. You know what it feels like when the machine works. The problem is that you've been chasing that feeling rather than building the infrastructure that makes it a baseline, not a highlight.",
+ gap:"Subconscious",pct:78,gapLine:"The strategy is there. Your nervous system needs a different story.",
+ lie:"I just need one more good launch to get back on track.",
+ lieBody:"The belief that the next spike will solve the infrastructure problem is the trap. It won't. A great launch month is not a business model. It gives you breathing room and dopamine, then the quiet comes back harder because now you've proven you can do it, and the baseline still doesn't reflect that.",
+ pattern:"Your income pattern is a symptom of a self-worth pattern.",
+ patternBody:"The feast and famine cycle isn't a marketing problem. It's a story your nervous system is running. The belief that visibility has to be earned in concentrated bursts, that you can't just 'be available' in the market without a big moment to justify it. Daily selling feels exposing. Launches feel safer because there's an event to hide behind.",
+ move:"Sell something small every single week for the next 8 weeks. No launch required.",
+ steps:[["Identify your lowest-barrier offer.","What can someone buy from you without getting on a call, attending a webinar, or waiting for a launch window? That is your retention tool. Price it to be a no-brainer, and promote it weekly."],
+  ["Create a minimum viable visibility standard.","Define what consistent looks like for you, not what it looks like at launch capacity. Two emails a week. Three pieces of content. One direct outreach. Small, non-negotiable, recurring."],
+  ["Map your last 12 months of revenue against your launch calendar.","You'll see it immediately. The spikes and the silence. That visual is your business case for building a baseline. Keep it somewhere visible."]],
+ read:["You'll read this, recognise the pattern completely, and decide that the solution is to plan a better, more strategic launch next quarter. That's the Spiker's version of avoidance. It looks like ambition. The real work is in the unsexy middle: showing up in the market on a Tuesday when there's no campaign live, no deadline, no reason except that it's what consistent businesses do.",
+  "The gap between where you are and where your revenue should be is not a launch gap. It's a baseline gap. You've built the ceiling. You haven't built the floor. And until you do, every big month is just buying you time before the next quiet one."],
+ cost:"Each feast-and-famine cycle costs you between $15K and $40K per year in revenue that evaporates in the quiet months, revenue that a consistent baseline would have captured. That's the difference between occasional income and a six-figure year that actually holds.",
+ sign:"The Spiker doesn't have a strategy problem. She has a baseline problem she's learned to outsprint with launches. The next version of you doesn't need a bigger launch. She needs a floor that catches her between them."},
+Studier:{energy:"Kim Kardashian studying for the bar exam for seven years.",
+ intro:"You are deeply capable. You know this. You also know exactly what you're supposed to do, and you're not doing it. Not because you're lazy. Because somewhere underneath all that knowledge is a fear that doing everything right and still not being chosen would be unbearable. So you stay in preparation. Preparation is safe.",
+ gap:"Subconscious",pct:85,gapLine:"You have the knowledge. The thing blocking you isn't strategy.",
+ lie:"I need one more piece of clarity before I can really go for it.",
+ lieBody:"Clarity is not the prerequisite for action. Action is how you get clarity. The Studier has inverted this, building a story where more information is the bridge to confidence. But confidence doesn't come from courses. It comes from evidence. And evidence requires doing the thing before you feel ready.",
+ pattern:"You're not preparing. You're hiding in preparation.",
+ patternBody:"The studying feels productive. It is productive, in isolation. But when it becomes the default response to fear, when every time selling feels uncomfortable you reach for a new framework, it stops being self-development and starts being self-protection. You're not growing your business. You're growing your knowledge base. Those are not the same thing.",
+ move:"Sell before you feel ready. Once. This week.",
+ steps:[["Identify one person you could reach out to today about your offer.","Not pitch them publicly. Not run an ad. One real conversation. The Studier's fastest path to confidence is a real human saying yes, and you can't get that from a training."],
+  ["Set a study budget and stick to it.","No new courses, programs or frameworks until you have made ten genuine offers on your current one. Learning without selling is borrowing against your future revenue."],
+  ["Write your offer out loud, as if you're explaining it to a friend.","No sales page. No copy framework. Just what it is, who it's for, and what changes. Record yourself if you have to. The Studier needs to hear herself sound like she knows what she's doing, because she does."]],
+ read:["You'll finish reading this, feel a strange mix of seen and defensive, and then go open the next module in a program you're halfway through. That's okay. I'm not here to shame the studying. I'm here to point out that you are using information as armour against the one thing that actually changes revenue: being in front of people and making offers.",
+  "The Studier's version of courage is not learning more. It's pressing send before she's sure it's perfect. It's posting before she's certain it'll land. It's making the offer before she's decided she's ready. The readiness never arrives on its own. You have to manufacture it by doing the thing anyway."],
+ cost:"Every month spent preparing instead of selling costs you between $5K and $20K in offers that exist in your head but not in the market. Over a year, that gap compounds into the distance between current revenue and a six-figure year that was always available to you.",
+ sign:"The Studier doesn't have a knowledge problem. She has a readiness problem she's learned to call research. The next version of you doesn't need another course. She needs to make the offer."},
+Overworker:{energy:"Khloé Kardashian deep-cleaning the kitchen before handling anything emotional.",
+ intro:"You are the most dependable of the four Setpoints. Your work ethic is not the problem. It never was. The problem is that you've built a business model that requires your constant presence, your constant output, your constant effort. And somewhere in that structure is a belief that rest is a liability and slowing down means falling behind.",
+ gap:"Strategy",pct:80,gapLine:"Working harder is not the path. You need leverage, not more hours.",
+ lie:"If I just work harder, the results have to come.",
+ lieBody:"They don't. Effort and revenue are not the same currency. You've been operating as if they are, and the mismatch between your hours and your income is the evidence. Hard work is not a business strategy. It's an input. And without the right output mechanisms attached to it, it just produces burnout with excellent systems.",
+ pattern:"You've optimised for doing, not for earning.",
+ patternBody:"The Overworker's business is full of activity that feels necessary. Email management, client delivery, admin, content. All of it is real work. But very little of it is revenue-generating work. And because you're busy, it's easy to mistake motion for progress. The truth is that you could work half the hours and make more money, if the hours were pointed at the right things.",
+ move:"Do a revenue audit. Map every hour to income. Cut the rest.",
+ steps:[["Time-track your next three working days in 30-minute blocks.","Label each block: revenue-generating (selling, following up, creating offers) or operations (admin, delivery, everything else). The ratio will tell you everything. Most Overworkers are spending less than 15% of their time on income-generating activity."],
+  ["Identify your one highest-leverage offer and make it the centre of your week.","What is the one thing you sell that generates the most revenue per hour of your time? That gets Monday, Tuesday and Wednesday morning. Everything else gets the rest."],
+  ["Write a Stop Doing list.","Not a to-do list. A stop-doing list. Every task you do out of habit, out of guilt, or because it feels productive but isn't. Hand one thing from that list to a VA, tool or template this week."]],
+ read:["You'll read this, agree with all of it, feel briefly inspired, and then check your inbox because there's something urgent in there that only you can handle. That's the pattern. The Overworker stays busy because busy feels responsible, and slowing down feels like falling behind. But you're not falling behind. You're running fast in a direction that isn't increasing your revenue.",
+  "The real cost of the overwork pattern isn't burnout, though that's coming if it isn't already here. It's opportunity cost. Every hour spent on tasks that don't generate revenue is an hour not spent on the things that would. You're not behind because you're not working hard enough. You're behind because your hard work isn't pointed at income."],
+ cost:"The Overworker loses between $20K and $50K per year in foregone revenue, not because she isn't working, but because so few of her hours are pointed at income-generating activity. That's the gap between exhausted and stagnant, and a six-figure year built on leverage instead of hours.",
+ sign:"The Overworker doesn't have a work ethic problem. She has a direction problem she's learned to call dedication. The next version of you doesn't need to work harder. She needs to work on the right things."}
+};
+
+/* ================= STATE ================= */
+const KEY='ssq_v2';
+let S={screen:'landing',q:0,answers:[],arch:null,unlocked:false,timerEnds:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}}
+
+function go(id,opts){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  S.screen=id;save();setPath(id,opts&&opts.replace);window.scrollTo(0,0);setTimeout(fitBig,0);
+  if(id==='optin'){const b=document.querySelector('.lbar i'),t=document.getElementById('pct');b.style.width='0';setTimeout(()=>b.style.width='94%',80);let n=0;clearInterval(window._pi);window._pi=setInterval(()=>{n=Math.min(94,n+3);t.textContent=n+'%';if(n>=94){clearInterval(window._pi);t.textContent='94% · almost there'}},70)}
+  if(id==='result')renderResult();
+  if(id==='offer1')startTimer('offer1','t1');
+  if(id==='offer2')startTimer('offer2','t2');
+}
+
+/* ================= URLS ================= */
+const ROUTES={landing:'/',optin:'/unlock',result:'/result',offer1:'/membership',offer2:'/unmuted',offer3:'/the-room'};
+function pathFor(id){return id==='quiz'?'/question'+(S.q+1):ROUTES[id]}
+function setPath(id,replace){const p=pathFor(id);if(!p||location.protocol==='file:')return;try{if(location.pathname!==p)history[replace?'replaceState':'pushState'](null,'',p)}catch(e){}}
+function routeFromPath(){
+  const p=(location.pathname.replace(/\.html$/,'').replace(/\/+$/,'')||'/');
+  const m=p.match(/^\/question([1-7])$/);
+  if(m){const n=+m[1];if(n-1<=S.answers.length&&(n===1||S.answers.length)){S.q=n-1;go('quiz',{replace:true});renderQ();return true}return false}
+  const id=Object.keys(ROUTES).find(k=>ROUTES[k]===p);
+  if(!id||id==='landing')return id==='landing'&&!S.arch?(go('landing',{replace:true}),true):false;
+  if(id==='optin'&&S.arch&&!S.unlocked){go('optin',{replace:true});return true}
+  if(['result','offer1','offer2','offer3'].includes(id)&&S.unlocked&&S.arch){go(id,{replace:true});return true}
+  return false;
+}
+addEventListener('popstate',()=>{if(!routeFromPath())bootFromState()});
+
+function startQuiz(){S.q=0;S.answers=[];go('quiz');renderQ()}
+function renderQ(){
+  const [text,opts]=Q[S.q];
+  document.getElementById('prog').innerHTML=Q.map((_,i)=>`<i class="${i<=S.q?'done':''}"></i>`).join('');
+  document.getElementById('qnum').textContent=`question ${String(S.q+1).padStart(2,'0')} / 07`;
+  document.getElementById('qtext').textContent=text;
+  document.getElementById('answers').innerHTML=opts.map((o,i)=>
+    `<button class="ans" onclick="pick(${i},this)"><span class="l">${'ABCD'[i]}</span><span>${o[0]}</span></button>`).join('');
+  document.getElementById('backBtn').style.visibility=S.q?'visible':'hidden';
+}
+function pick(i,el){
+  el.classList.add('sel');
+  S.answers[S.q]=Q[S.q][1][i][1];
+  setTimeout(()=>{
+    if(S.q<Q.length-1){S.q++;go('quiz');renderQ()}
+    else{S.arch=score();go('optin')}
+  },220);
+}
+function goBack(){if(S.q>0){S.q--;go('quiz');renderQ()}}
+
+function score(){
+  const t={Refiner:0,Spiker:0,Studier:0,Overworker:0};
+  S.answers.forEach((a,i)=>t[a]+=(i===0?2:1));
+  const max=Math.max(...Object.values(t));
+  const top=Object.keys(t).filter(k=>t[k]===max);
+  return top.length===1?top[0]:(top.includes(S.answers[6])?S.answers[6]:top[0]);
+}
+
+/* ================= OPT-IN → KAJABI ================= */
+document.getElementById('optForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=document.getElementById('fname').value.trim();
+  const m=document.getElementById('email').value.trim();
+  const err=document.getElementById('err');
+  if(!n){err.textContent='Add your first name';return}
+  if(!/^\S+@\S+\.\S+$/.test(m)){err.textContent='That email doesn\'t look right';return}
+  err.textContent='';
+  const b=document.getElementById('revealBtn');b.disabled=true;b.textContent='Revealing...';
+  sendToKajabi(S.arch,n,m);
+  await new Promise(r=>setTimeout(r,400));
+  S.unlocked=true;S.name=n;go('result');
+});
+
+// Posts name + email to the archetype's Kajabi form through a hidden frame.
+// Uses our own styled form, never Kajabi's embed, so the design stays ours.
+function sendToKajabi(arch,name,email){
+  const url=CONFIG.kajabiForms[arch];if(!url)return;
+  let fr=document.getElementById('kjf');
+  if(!fr){fr=document.createElement('iframe');fr.name='kjf';fr.id='kjf';fr.style.display='none';document.body.appendChild(fr)}
+  const f=document.createElement('form');f.method='POST';f.action=url;f.target='kjf';f.style.display='none';
+  [['form_submission[name]',name],['form_submission[email]',email]].forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)});
+  document.body.appendChild(f);f.submit();setTimeout(()=>f.remove(),2000);
+}
+
+/* ================= RESULT ================= */
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function acc(tag,title,body,cls='',open=false){return `<details class="blk ${cls}"${open?' open':''}><summary><span class="chev">›</span><div><span class="tag micro">${tag}</span><h4>${title}</h4></div></summary><div class="body">${body}</div></details>`}
+function renderResult(){
+  const a=S.arch,r=R[a];
+  document.querySelectorAll('.archName').forEach(e=>e.textContent='the '+a);
+  
+  document.getElementById('result').innerHTML=`<div class="pcard rcard">
+  <div class="hero">
+    <div class="small" style="font-size:12px">${S.name?esc(S.name)+', your':'Your'} Success Setpoint is</div>
+    <h1 class="big rbig" style="margin-top:18px">the<br>${a.toLowerCase()}<span>.</span></h1>
+    <hr class="dash">
+    <p class="rsub"><mark>Energy:</mark> ${r.energy}</p>
+  </div>
+  <div class="sec">
+    <p class="intro">${r.intro}</p>
+    <div class="gap">
+      <div class="micro" style="color:var(--butter)">Your gap is</div>
+      <h3>${r.gap} · ${r.pct}%</h3>
+      <p style="font-size:16px;line-height:1.5">${r.gapLine}</p>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="micro" style="font-size:10px;opacity:.8;display:flex;justify-content:space-between"><span>${r.gap} gap ${r.pct}%</span><span>Other ${100-r.pct}%</span></div>
+    </div>
+    ${acc('01 · The lie you tell yourself',`“${r.lie}”`,`<p>${r.lieBody}</p>`,'',true)}
+    ${acc('02 · The pattern underneath',r.pattern,`<p>${r.patternBody}</p>`)}
+    ${acc('03 · The move this week',r.move,`<ol class="steps">${r.steps.map(s=>`<li><b>${s[0]}</b> ${s[1]}</li>`).join('')}</ol>`)}
+    ${acc('Before you close the tab','Here is the part most quizzes leave out.',`${r.read.map(p=>`<p style="margin-bottom:14px">${p}</p>`).join('')}<div class="cost"><div class="micro" style="margin-bottom:8px">⊙ The real cost ⊙</div><p>${r.cost}</p></div>`,'dark')}
+    <p class="sign">${r.sign}</p>
+    <div style="margin-top:30px"><button class="btn" onclick="go('offer1')" style="background:var(--tomato);color:var(--cream)">[See your next move →]</button></div>
+  </div></div>`;
+  requestAnimationFrame(()=>setTimeout(()=>{const f=document.getElementById('barFill');if(f)f.style.width=r.pct+'%'},150));
+}
+
+/* ================= TIMERS ================= */
+let tick={};
+function startTimer(key,el){
+  if(!S.timerEnds[key]){S.timerEnds[key]=Date.now()+CONFIG.timers[key]*1000;save()}
+  clearInterval(tick[key]);
+  const run=()=>{
+    const left=Math.max(0,Math.round((S.timerEnds[key]-Date.now())/1000));
+    document.getElementById(el).textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+    if(!left)clearInterval(tick[key]);
+  };run();tick[key]=setInterval(run,1000);
+}
+
+function fitBig(){document.querySelectorAll('.screen.on .big').forEach(h=>{h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);let n=0;while(h.scrollWidth>h.clientWidth+1&&n++<60){f-=1;h.style.setProperty('font-size',f+'px','important')}})}
+addEventListener('resize',fitBig);if(document.fonts)document.fonts.ready.then(fitBig);
+function resetAll(){try{localStorage.removeItem(KEY)}catch(e){};location.href='/'}
+
+/* ================= FOOTER ================= */
+/* ================= BOOT ================= */
+function bootFromState(){
+  if(S.unlocked&&S.arch&&['result','offer1','offer2','offer3'].includes(S.screen))go(S.screen,{replace:true});
+  else if(S.arch&&!S.unlocked&&S.answers.length===7)go('optin',{replace:true});
+  else if(S.screen==='quiz'){go('quiz',{replace:true});renderQ()}
+  else go('landing',{replace:true});
+}
+load();
+if(!routeFromPath())bootFromState();
+</script>
+</body>
+</html>
