@@ -238,6 +238,13 @@ body{padding-bottom:64px}
 .retake{position:fixed;right:12px;bottom:12px;z-index:50;background:var(--butter);color:var(--wine);font-size:12px;font-weight:800;padding:9px 14px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .reset{display:block;margin:34px auto 0;font-size:12px;opacity:.45;text-decoration:underline}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1200253916991669');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1200253916991669&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <div id="bgwords" aria-hidden="true"></div>
@@ -484,7 +491,7 @@ function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.
 function go(id,opts){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   document.getElementById(id).classList.add('on');
-  bgWords(id==='landing');document.body.classList.toggle('wide',id==='offer1');
+  pxScreen(id);bgWords(id==='landing');document.body.classList.toggle('wide',id==='offer1');
   S.screen=id;save();setPath(id,opts&&opts.replace);window.scrollTo(0,0);setTimeout(fitBig,0);
   if(id==='optin'){const b=document.querySelector('.lbar i'),t=document.getElementById('pct');b.style.width='0';setTimeout(()=>b.style.width='94%',80);let n=0;clearInterval(window._pi);window._pi=setInterval(()=>{n=Math.min(94,n+3);t.textContent=n+'%';if(n>=94){clearInterval(window._pi);t.textContent='94% · almost there'}},70)}
   if(id==='result')renderResult();
@@ -547,6 +554,7 @@ document.getElementById('optForm').addEventListener('submit',async e=>{
   err.textContent='';
   const b=document.getElementById('revealBtn');b.disabled=true;b.textContent='Revealing...';
   sendToKajabi(S.arch,n,m);
+  px('track','Lead',{content_name:'Success Setpoint Quiz',content_category:S.arch});
   await new Promise(r=>setTimeout(r,400));
   S.unlocked=true;S.name=n;go('result');
 });
@@ -621,6 +629,15 @@ function tsetup(){const sc=document.getElementById('tscroll'),d=document.getElem
 function tgo(n,auto){const sc=document.getElementById('tscroll');const c=sc.children.length;let i=Math.round(sc.scrollLeft/sc.clientWidth)+n;if(i>=c)i=0;if(i<0)i=c-1;sc.scrollTo({left:i*sc.clientWidth,behavior:'smooth'})}
 addEventListener('keydown',e=>{if(!document.getElementById('offer1').classList.contains('on'))return;if(e.key==='ArrowLeft')tgo(-1);if(e.key==='ArrowRight')tgo(1)});
 tsetup();
+/* ================= META PIXEL EVENTS ================= */
+function px(){try{if(window.fbq)fbq.apply(null,arguments)}catch(e){}}
+let pxFirst=true;
+const OFFERS={offer1:['WMHQ Membership',350],offer2:['Unmuted Content Training',7],offer3:['WMHQ: The Room',0]};
+function pxScreen(id){
+  if(!pxFirst)px('track','PageView');pxFirst=false;
+  if(OFFERS[id])px('track','ViewContent',{content_name:OFFERS[id][0],content_category:S.arch||'',value:OFFERS[id][1],currency:'AUD'});
+}
+['o1cta','o2cta','o3cta'].forEach((c,i)=>{const el=document.getElementById(c);if(el)el.addEventListener('click',()=>{const o=OFFERS['offer'+(i+1)];px('track','InitiateCheckout',{content_name:o[0],content_category:S.arch||'',value:o[1],currency:'AUD'})})});
 /* ================= BG WORDS ================= */
 const PHRASES=['are you the overworker?','are you the refiner?','are you the spiker?','are you the studier?','the overworker?','the refiner?','the spiker?','the studier?','which one are you?'];
 let bgTimer=null,bgN=0;
